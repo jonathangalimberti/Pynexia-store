@@ -1,0 +1,17 @@
+/* custom styles */
+.header-custom {
+  font-family: var(--font-custom);
+  font-weight: var(--font-weight-title);
+}
+
+.header-navbar {
+  font-weight: var(--font-weight-btn-nav);
+}
+
+.header-logo {
+  font-weight: var(--font-weight-title);
+}
+
+.header-cart {
+  font-weight: var(--font-weight-btn-nav);
+}

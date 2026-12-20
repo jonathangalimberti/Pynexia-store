@@ -1,0 +1,8 @@
+:root {
+  --font-custom: "Inter", sans-serif;
+
+  --font-weight-text: 400;
+  --font-weight-btn-nav: 500;
+  --font-weight-title: 700;
+  --font-weight-special-prices: 600;
+}
