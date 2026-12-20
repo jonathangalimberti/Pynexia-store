@@ -3,9 +3,8 @@ import "./Header.css";
 function Header() {
   return (
     <header className="header-custom">
-      <section className="container-fluid">
-        <nav className="navbar navbar-expand-lg bg-white border-bottom header-navbar">
-          <div className="container-fluid">
+        <nav className="navbar navbar-expand-lg header-navbar">
+          <div className="container">
             <a className="navbar-brand header-logo" href="/">
               Pynexia Store
             </a>
@@ -24,19 +23,19 @@ function Header() {
               className="collapse navbar-collapse justify-content-end"
               id="navbarNav"
             >
-              <ul className="navbar-nav">
+              <ul className="navbar-nav ">
                 <li className="nav-item">
-                  <a className="nav-link active" aria-current="page" href="#">
+                  <a className="nav-link active" aria-current="page" href="/">
                     Home
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link" href="#">
+                  <a className="nav-link" href="#products">
                     Products
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link" href="#">
+                  <a className="nav-link" href="#about">
                     About
                   </a>
                 </li>
@@ -46,14 +45,14 @@ function Header() {
                     className="btn header-cart"
                     aria-label="Open shopping cart"
                   >
-                    🛒<span>0</span>
+                    <span aria-hidden="true">🛒</span>
+                    <span className="header-cart-count">0</span>
                   </button>
                 </li>
               </ul>
             </div>
           </div>
         </nav>
-      </section>
     </header>
   );
 }

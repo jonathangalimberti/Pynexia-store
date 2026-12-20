@@ -1,17 +1,64 @@
 /* custom styles */
+
 .header-custom {
   font-family: var(--font-custom);
-  font-weight: var(--font-weight-title);
+  background-color: #fff;
 }
 
 .header-navbar {
+  min-height: 76px;
   font-weight: var(--font-weight-btn-nav);
+  border-bottom: 1px solid #eaeaea;
 }
 
 .header-logo {
+  color: #171717;
+  font-size: 1.4rem;
   font-weight: var(--font-weight-title);
+  letter-spacing: -0.04em;
+  transition: color 0.2s ease;
+}
+
+.header-logo:hover {
+  color: #555;
+}
+
+.header-navbar .nav-link {
+  padding: 0.75rem 1rem;
+  color: #555;
+  transition: color 0.2s ease;
+}
+
+.header-navbar .nav-link:hover,
+.header-navbar .nav-link.active {
+  color: #171717;
 }
 
 .header-cart {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: #171717;
   font-weight: var(--font-weight-btn-nav);
+  transition: color 0.2s ease;
+}
+
+.header-cart:hover {
+  color: #777;
+}
+
+.header-cart-count {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 991.98px) {
+  .header-navbar .navbar-nav {
+    align-items: flex-start;
+    padding: 0.75rem 0;
+  }
+
+  .header-cart {
+    padding-left: 1rem;
+  }
 }
