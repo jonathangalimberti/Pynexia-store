@@ -1,4 +1,3 @@
-
 import "./HeroSection.css";
 
 function HeroSection() {
@@ -8,13 +7,11 @@ function HeroSection() {
         <div className="hero-content">
           <p className="hero-eyebrow">WELCOME TO PYNEXIA STORE</p>
 
-          <h1 className="hero-title">
-            Technology that moves with you.
-          </h1>
+          <h1 className="hero-title">Technology that moves with you.</h1>
 
           <p className="hero-description">
-            Discover the latest technology and accessories designed to make
-            your everyday life better.
+            Discover the latest technology and accessories designed to make your
+            everyday life better.
           </p>
 
           <a href="#products" className="btn hero-button">

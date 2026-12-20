@@ -1,4 +1,3 @@
-
 import "./CategoriesSection.css";
 
 const categories = [
@@ -19,11 +18,7 @@ function CategoriesSection() {
 
         <div className="categories-grid">
           {categories.map((category) => (
-            <a
-              href="#products"
-              className="category-item"
-              key={category.id}
-            >
+            <a href="#products" className="category-item" key={category.id}>
               <span className="category-name">{category.name}</span>
               <span className="category-arrow" aria-hidden="true">
                 &rarr;

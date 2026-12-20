@@ -1,9 +1,8 @@
 import ProductList from "../ProductList/ProductList.jsx";
-import products from "../../data/products.js"
+import products from "../../data/products.js";
 import "./FeaturedProducts.css";
 
 function FeaturedProducts() {
-  
   return (
     <section className="featured-products-section" id="products">
       <div className="container">

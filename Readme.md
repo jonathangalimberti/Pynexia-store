@@ -7,13 +7,14 @@ A responsive e-commerce frontend built with React, designed to showcase technolo
 
 Pynexia Store is a frontend project focused on building a modern and user-friendly online store.
 
-The application includes a responsive homepage, reusable product components, and a product catalog with search, category filtering, and price sorting.
+The application includes a responsive homepage, reusable product components, and a product catalog with search, category filtering, price sorting and individual product detail pages.
 
 ## Technologies
 
 - React
 - JavaScript (ES6+)
 - Vite
+- React Router
 - Bootstrap 5
 - CSS3
 - HTML5
@@ -30,6 +31,9 @@ The application includes a responsive homepage, reusable product components, and
   - Search by product name.
   - Filter by category.
   - Sort by price (low to high and high to low).
+- Individual product detail pages with dynamic routing.
+- Product information including description and features.
+- Product not found handling for invalid product IDs.
 - Product data managed through a JavaScript module.
 
 ## Project Structure
@@ -46,6 +50,8 @@ src/
 │   ├── AboutSection/
 │   ├── ProductCard/
 │   └── ProductList/
+├── pages/
+│   └── ProductDetail/
 ├── data/
 │   └── products.js
 ├── styles/
@@ -84,7 +90,6 @@ npm run dev
 
 ## Future Improvements
 
-- Complete product catalog and product details.
 - Shopping cart with quantity management.
 - Global state management using Context API and useReducer.
 - Checkout form and order confirmation.

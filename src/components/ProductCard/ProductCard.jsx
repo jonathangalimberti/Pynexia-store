@@ -1,28 +1,29 @@
-
+import { Link } from "react-router-dom";
 import "./ProductCard.css";
 
 function ProductCard({ product, onAddToCart }) {
   return (
     <article className="product-card">
-      <div className="product-card-image">
-        <img src={product.image} alt={product.name} />
-      </div>
+      <Link to={`/products/${product.id}`} className="product-card-link">
+        <div className="product-card-image">
+          <img src={product.image} alt={product.name} />
+        </div>
 
-      <div className="product-card-content">
-        <p className="product-card-category">{product.category}</p>
+        <div className="product-card-content">
+          <p className="product-card-category">{product.category}</p>
 
-        <h3 className="product-card-title">{product.name}</h3>
+          <h3 className="product-card-title">{product.name}</h3>
 
-        <p className="product-card-price">${product.price}</p>
-
-        <button
-          type="button"
-          className="product-card-button"
-          onClick={() => onAddToCart(product)}
-        >
-          Add to cart
-        </button>
-      </div>
+          <p className="product-card-price">${product.price}</p>
+        </div>
+      </Link>
+      <button
+        type="button"
+        className="product-card-button"
+        onClick={() => onAddToCart?.(product)}
+      >
+        Add to cart
+      </button>
     </article>
   );
 }

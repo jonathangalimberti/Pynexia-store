@@ -1,4 +1,3 @@
-
 import "./AboutSection.css";
 
 function AboutSection() {
@@ -8,14 +7,12 @@ function AboutSection() {
         <div className="about-content">
           <p className="about-eyebrow">ABOUT PYNEXIA STORE</p>
 
-          <h2 className="about-title">
-            Technology for a better everyday.
-          </h2>
+          <h2 className="about-title">Technology for a better everyday.</h2>
 
           <p className="about-description">
-            At Pynexia Store, we believe technology should make life simpler.
-            We bring together carefully selected products and accessories to
-            help you stay connected, productive, and inspired.
+            At Pynexia Store, we believe technology should make life simpler. We
+            bring together carefully selected products and accessories to help
+            you stay connected, productive, and inspired.
           </p>
         </div>
       </div>

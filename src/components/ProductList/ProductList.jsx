@@ -1,4 +1,3 @@
-
 import ProductCard from "../ProductCard/ProductCard.jsx";
 import "./ProductList.css";
 

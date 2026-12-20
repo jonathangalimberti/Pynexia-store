@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import products from "../../data/products.js";
 import ProductList from "../ProductList/ProductList.jsx";
@@ -21,8 +20,7 @@ function CatalogSection() {
         .includes(searchTerm.toLowerCase());
 
       const matchesCategory =
-        selectedCategory === "All" ||
-        product.category === selectedCategory;
+        selectedCategory === "All" || product.category === selectedCategory;
 
       return matchesSearch && matchesCategory;
     })
