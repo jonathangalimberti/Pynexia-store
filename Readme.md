@@ -1,4 +1,3 @@
-
 # Pynexia Store
 
 A responsive e-commerce frontend built with React, designed to showcase technology products and provide a simple shopping experience.
@@ -15,26 +14,54 @@ The application includes a responsive homepage, reusable product components, and
 - JavaScript (ES6+)
 - Vite
 - React Router
+- Context API
+- useReducer
 - Bootstrap 5
 - CSS3
 - HTML5
 
 ## Current Features
 
+## Homepage and Navigation
+
 - Responsive navigation bar with mobile menu.
 - Homepage with hero section.
 - Featured products section.
 - Product categories section.
 - About section.
+- Responsive layout and reusable components.
+
+## Product Catalog
+
 - Reusable ProductCard and ProductList components.
-- Product catalog with:
-  - Search by product name.
-  - Filter by category.
-  - Sort by price (low to high and high to low).
+- Search by product name.
+- Filter by category.
+- Sort by price (low to high and high to low).
+- Product data managed through a JavaScript module.
+
+## Product Details
+
 - Individual product detail pages with dynamic routing.
 - Product information including description and features.
 - Product not found handling for invalid product IDs.
-- Product data managed through a JavaScript module.
+
+## Shopping Cart
+
+- Global cart state managed through Context API and useReducer.
+- Add products to the cart from product cards.
+- Automatic quantity increment when adding an existing product.
+- Shopping cart displayed through a Bootstrap Offcanvas panel.
+- Dynamic cart item counter in the navigation bar.
+- Increase and decrease product quantities.
+- Remove individual products.
+- Clear the entire cart.
+- Automatic subtotal calculation.
+- Reactive interface that updates when cart state changes.
+
+## Testing
+
+- Unit tests for cart reducer actions using Vitest.
+- Tests covering product addition, removal, quantity management, cart clearing, unknown actions, and state immutability.
 
 ## Project Structure
 
@@ -50,6 +77,11 @@ src/
 │   ├── AboutSection/
 │   ├── ProductCard/
 │   └── ProductList/
+├── context/
+│   └── CartContext.jsx
+├── reducers/
+│   ├── cartReducer.js
+│   └── cartReducer.test.js
 ├── pages/
 │   └── ProductDetail/
 ├── data/
@@ -90,10 +122,10 @@ npm run dev
 
 ## Future Improvements
 
-- Shopping cart with quantity management.
-- Global state management using Context API and useReducer.
-- Checkout form and order confirmation.
-- Local storage persistence.
+- Shopping cart persistence using localStorage.
+- Checkout form with validation.
+- Order confirmation page.
+- Improved shopping experience and additional product features.
 
 ## Project Status
 

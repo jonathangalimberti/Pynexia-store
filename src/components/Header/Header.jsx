@@ -1,6 +1,21 @@
 import "./Header.css";
+import { useCart } from "../../context/CartContext";
+import { Link } from "react-router-dom";
 
 function Header() {
+  const { state, increaseQuantity, decreaseQuantity, removeItem, clearCart } =
+    useCart();
+
+  const totalItems = state.items.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  );
+
+  const subtotal = state.items.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
+
   return (
     <header className="header-custom">
       <nav className="navbar navbar-expand-lg header-navbar">
@@ -43,16 +58,113 @@ function Header() {
                 <button
                   type="button"
                   className="btn header-cart"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#cartOffcanvas"
+                  aria-controls="cartOffcanvas"
                   aria-label="Open shopping cart"
                 >
                   <span aria-hidden="true">🛒</span>
-                  <span className="header-cart-count">0</span>
+                  {totalItems > 0 && (
+                    <span className="header-cart-count">{totalItems}</span>
+                  )}
                 </button>
               </li>
             </ul>
           </div>
         </div>
       </nav>
+      <div
+        className="offcanvas offcanvas-end"
+        tabIndex="-1"
+        id="cartOffcanvas"
+        aria-labelledby="cartOffcanvasLabel"
+      >
+        <div className="offcanvas-header">
+          <h5 className="offcanvas-title" id="cartOffcanvasLabel">
+            Shopping Cart
+          </h5>
+
+          <button
+            type="button"
+            className="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div className="offcanvas-body cart-body">
+          {state.items.length === 0 ? (
+            <p>Your cart is empty</p>
+          ) : (
+            <>
+              <div className="cart-items">
+                {state.items.map((product) => (
+                  <div className="cart-item" key={product.id}>
+                    <div className="cart-item-image">
+                      <img src={product.image} alt={product.name} />
+                    </div>
+
+                    <div className="cart-item-details">
+                      <h6>{product.name}</h6>
+
+                      <p>${product.price}</p>
+
+                      <div className="cart-item-actions">
+                        <div className="cart-quantity">
+                          <button
+                            type="button"
+                            onClick={() => decreaseQuantity(product.id)}
+                            aria-label={`Decrease quantity of ${product.name}`}
+                          >
+                            −
+                          </button>
+
+                          <span>{product.quantity}</span>
+
+                          <button
+                            type="button"
+                            onClick={() => increaseQuantity(product.id)}
+                            aria-label={`Increase quantity of ${product.name}`}
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="cart-remove"
+                          onClick={() => removeItem(product.id)}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="cart-footer">
+                <button
+                  type="button"
+                  className="cart-clear"
+                  onClick={clearCart}
+                >
+                  Clear cart
+                </button>
+
+                <div className="cart-subtotal">
+                  <span>Subtotal</span>
+                  <strong>${subtotal.toFixed(2)}</strong>
+                </div>
+
+                <button type="button" className="cart-checkout" disabled>
+                  Proceed to checkout
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </header>
   );
 }

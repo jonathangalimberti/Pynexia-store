@@ -41,8 +41,8 @@ const cartReducer = (state = initialCartState, action) => {
       };
     }
 
-    case "INCREASE_QUANTITY":
-      {const product = action.payload;
+    case "INCREASE_QUANTITY":{
+      const product = action.payload;
       return {
         ...state,
         items: state.items.map((item) =>
