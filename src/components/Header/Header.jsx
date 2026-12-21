@@ -1,12 +1,20 @@
 import "./Header.css";
 import { useCart } from "../../context/CartContext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { Offcanvas } from "bootstrap";
 
 function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { state, increaseQuantity, decreaseQuantity, removeItem, clearCart } =
     useCart();
+
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [location.pathname, location.hash, location.key]);
 
   const totalItems = state.items.reduce(
     (total, item) => total + item.quantity,
@@ -22,9 +30,9 @@ function Header() {
     <header className="header-custom">
       <nav className="navbar navbar-expand-lg header-navbar">
         <div className="container">
-          <a className="navbar-brand header-logo" href="/">
+          <Link className="navbar-brand header-logo" to="/">
             Pynexia Store
-          </a>
+          </Link>
           <button
             className="navbar-toggler"
             type="button"
@@ -42,19 +50,19 @@ function Header() {
           >
             <ul className="navbar-nav ">
               <li className="nav-item">
-                <a className="nav-link active" aria-current="page" href="/">
+                <Link className="nav-link active" aria-current="page" to="/">
                   Home
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="/#products">
+                <Link className="nav-link" to="/#products">
                   Products
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="/#about">
+                <Link className="nav-link" to="/#about">
                   About
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
                 <button
