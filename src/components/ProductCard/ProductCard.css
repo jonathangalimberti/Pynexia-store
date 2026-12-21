@@ -75,6 +75,12 @@
 }
 
 .product-card-button:hover {
-  background-color: transparent;
-  color: #171717;
+  background-color: #444;
+  border-color: #444;
+  color: #fff;
+}
+
+.product-card-button:active {
+  background-color: #171717;
+  border-color: #171717;
 }

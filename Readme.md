@@ -1,132 +1,106 @@
 # Pynexia Store
 
-A responsive e-commerce frontend built with React, designed to showcase technology products and provide a simple shopping experience.
+Pynexia Store is a responsive frontend demo for browsing technology products, managing a shopping cart, and completing a simulated checkout flow. It is built with React and Vite.
 
-## Project Overview
+## Features
 
-Pynexia Store is a frontend project focused on building a modern and user-friendly online store.
+### Storefront and catalog
 
-The application includes a responsive homepage, reusable product components, and a product catalog with search, category filtering, price sorting and individual product detail pages.
+- Responsive navigation, hero, featured products, categories, and about sections.
+- Product catalog with name search, category filtering, and price sorting.
+- Product detail pages at `/products/:productId`, with product descriptions and features.
+- Product-specific not-found messaging for invalid product IDs.
+- A 404 page for URLs that do not match an application route.
+
+### Shopping cart
+
+- Bootstrap Offcanvas cart with item count, quantity controls, item removal, and clear-cart action.
+- Cart state managed by React Context API and `useReducer`.
+- Cart state restored from and persisted to `localStorage` under the `pynexia-cart` key.
+- Checkout navigation closes the Offcanvas before moving to the checkout route. Bootstrap's ESM entry is loaded once from `main.jsx` and is also used by the Offcanvas API in the header.
+
+### Checkout demo
+
+- Order summary showing item quantities, unit prices, line totals, and order total.
+- Payment form validates a 16-digit card number, a valid and unexpired `MM/YY` date, a 3- or 4-digit CVV, and non-empty first and last names.
+- The first valid submission is simulated as declined. The cart is retained, and returning to the form starts with empty fields.
+- The next valid submission is simulated as accepted and clears the cart.
+- Payment result routes redirect when their required in-memory checkout state is missing.
+- Payment is only a frontend simulation. There is no backend, payment provider, order processing, or real payment handling. Use fictional data only.
 
 ## Technologies
 
-- React
-- JavaScript (ES6+)
-- Vite
-- React Router
-- Context API
-- useReducer
-- Bootstrap 5
+- React 19 and JavaScript (ES modules)
+- Vite 8
+- React Router 7
+- Bootstrap 5.3 (CSS and ESM JavaScript)
 - CSS3
-- HTML5
+- Vitest 5
 
-## Current Features
-
-## Homepage and Navigation
-
-- Responsive navigation bar with mobile menu.
-- Homepage with hero section.
-- Featured products section.
-- Product categories section.
-- About section.
-- Responsive layout and reusable components.
-
-## Product Catalog
-
-- Reusable ProductCard and ProductList components.
-- Search by product name.
-- Filter by category.
-- Sort by price (low to high and high to low).
-- Product data managed through a JavaScript module.
-
-## Product Details
-
-- Individual product detail pages with dynamic routing.
-- Product information including description and features.
-- Product not found handling for invalid product IDs.
-
-## Shopping Cart
-
-- Global cart state managed through Context API and useReducer.
-- Add products to the cart from product cards.
-- Automatic quantity increment when adding an existing product.
-- Shopping cart displayed through a Bootstrap Offcanvas panel.
-- Dynamic cart item counter in the navigation bar.
-- Increase and decrease product quantities.
-- Remove individual products.
-- Clear the entire cart.
-- Automatic subtotal calculation.
-- Reactive interface that updates when cart state changes.
-
-## Testing
-
-- Unit tests for cart reducer actions using Vitest.
-- Tests covering product addition, removal, quantity management, cart clearing, unknown actions, and state immutability.
-
-## Project Structure
+## Project structure
 
 ```text
-src/
-├── components/
-│   ├── Header/
-│   ├── Footer/
-│   ├── HeroSection/
-│   ├── FeaturedProducts/
-│   ├── CategoriesSection/
-│   ├── CatalogSection/
-│   ├── AboutSection/
-│   ├── ProductCard/
-│   └── ProductList/
-├── context/
-│   └── CartContext.jsx
-├── reducers/
-│   ├── cartReducer.js
-│   └── cartReducer.test.js
-├── pages/
-│   └── ProductDetail/
-├── data/
-│   └── products.js
-├── styles/
-│   ├── variables.css
-│   ├── components.css
-│   └── global.css
-├── App.jsx
-└── main.jsx
+.
+├── index.html
+├── package.json
+├── vite.config.js
+├── Readme.md
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── components/
+    │   ├── AboutSection/
+    │   ├── CatalogSection/
+    │   ├── CategoriesSection/
+    │   ├── FeaturedProducts/
+    │   ├── Footer/
+    │   ├── Header/
+    │   ├── HeroSection/
+    │   ├── ProductCard/
+    │   └── ProductList/
+    ├── context/
+    │   └── CartContext.jsx
+    ├── data/
+    │   └── products.js
+    ├── pages/
+    │   ├── Checkout/
+    │   ├── NotFound.jsx
+    │   └── ProductDetail/
+    ├── reducers/
+    │   ├── cartReducer.js
+    │   └── cartReducer.test.js
+    ├── styles/
+    │   ├── components.css
+    │   ├── global.css
+    │   └── variables.css
+    └── utils/
+        ├── paymentValidation.js
+        └── paymentValidation.test.js
 ```
 
-## Getting Started
+## Local development
 
-Clone the repository:
-
-```bash
-git clone https://github.com/jonathangalimberti/Pynexia-store.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd Pynexia-store
-```
-
-Install dependencies:
+Install dependencies and start the Vite development server:
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-## Future Improvements
+Create a production build with:
 
-- Shopping cart persistence using localStorage.
-- Checkout form with validation.
-- Order confirmation page.
-- Improved shopping experience and additional product features.
+```bash
+npm run build
+```
 
-## Project Status
+Run the tests once with:
 
-Currently under development.
+```bash
+npm run test -- --run
+```
+
+The current unit tests cover cart reducer behavior and payment expiration-date validation. The checkout and Offcanvas interaction have also been manually exercised; the unit suite does not automate browser interactions.
+
+## Project status
+
+The storefront, cart, local persistence, and simulated checkout flow are implemented. This is an in-progress frontend project and does not provide backend services or real payment processing.

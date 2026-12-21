@@ -8,6 +8,12 @@ import CategoriesSection from "./components/CategoriesSection/CategoriesSection.
 import AboutSection from "./components/AboutSection/AboutSection.jsx";
 import CatalogSection from "./components/CatalogSection/CatalogSection.jsx";
 import ProductDetail from "./pages/ProductDetail/ProductDetail.jsx";
+import Checkout from "./pages/Checkout/Checkout.jsx";
+import PaymentAccepted from "./pages/Checkout/PaymentAccepted.jsx";
+import PaymentDenied from "./pages/Checkout/PaymentDenied.jsx";
+import PaymentForm from "./pages/Checkout/PaymentForm.jsx";
+import CheckoutLayout from "./pages/Checkout/CheckoutLayout.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 function HomePage() {
   return (
@@ -29,6 +35,13 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products/:productId" element={<ProductDetail />} />
+          <Route path="/checkout" element={<CheckoutLayout />}>
+            <Route index element={<Checkout />} />
+            <Route path="form" element={<PaymentForm />} />
+            <Route path="form/denied" element={<PaymentDenied />} />
+            <Route path="form/accepted" element={<PaymentAccepted />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

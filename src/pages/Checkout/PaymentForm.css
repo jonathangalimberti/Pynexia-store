@@ -1,0 +1,142 @@
+
+.payment-section {
+  width: 100%;
+  padding: 80px 24px;
+  font-family: var(--font-custom);
+  color: #252525;
+}
+
+.payment-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.payment-heading {
+  margin-bottom: 32px;
+}
+
+.payment-heading h1 {
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: var(--font-weight-title);
+}
+
+.payment-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.payment-demo-warning {
+  padding: 18px 20px;
+  margin-bottom: 32px;
+  border: 1px solid #e8d9b5;
+  border-radius: 6px;
+  background-color: #fcf8ef;
+}
+
+.payment-demo-warning strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-title);
+  letter-spacing: 0.06em;
+}
+
+.payment-demo-warning p {
+  margin: 0;
+  color: #6e6048;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.payment-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.payment-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-form-group label {
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-btn-nav);
+}
+
+.payment-form-group input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #252525;
+  font-family: var(--font-custom);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.payment-form-group input::placeholder {
+  color: #aaa;
+}
+
+.payment-form-group input:focus {
+  border-color: #777;
+}
+
+.payment-submit {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #252525;
+  color: #fff;
+  font-family: var(--font-custom);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-btn-nav);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.payment-submit:hover:not(:disabled) {
+  background-color: #444;
+}
+
+.payment-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  .payment-section {
+    padding: 48px 20px;
+  }
+
+  .payment-heading h1 {
+    font-size: 1.65rem;
+  }
+
+  .payment-form-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .payment-demo-warning {
+    padding: 16px;
+  }
+}

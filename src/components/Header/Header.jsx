@@ -1,8 +1,10 @@
 import "./Header.css";
 import { useCart } from "../../context/CartContext";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Offcanvas } from "bootstrap";
 
 function Header() {
+  const navigate = useNavigate();
   const { state, increaseQuantity, decreaseQuantity, removeItem, clearCart } =
     useCart();
 
@@ -157,9 +159,32 @@ function Header() {
                   <strong>${subtotal.toFixed(2)}</strong>
                 </div>
 
-                <button type="button" className="cart-checkout" disabled>
+                <Link
+                  to="/checkout"
+                  className="cart-checkout"
+                  onClick={(event) => {
+                    event.preventDefault();
+
+                    const cartElement =
+                      document.getElementById("cartOffcanvas");
+                    const cartInstance = Offcanvas.getInstance(cartElement);
+
+                    if (!cartInstance) {
+                      navigate("/checkout");
+                      return;
+                    }
+
+                    cartElement.addEventListener(
+                      "hidden.bs.offcanvas",
+                      () => navigate("/checkout"),
+                      { once: true },
+                    );
+
+                    cartInstance.hide();
+                  }}
+                >
                   Proceed to checkout
-                </button>
+                </Link>
               </div>
             </>
           )}

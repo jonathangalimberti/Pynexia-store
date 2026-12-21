@@ -1,9 +1,11 @@
 import { useParams, Link } from "react-router-dom";
 import products from "../../data/products.js";
 import "./ProductDetail.css";
+import { useCart } from "../../context/CartContext";
 
 function ProductDetail() {
   const { productId } = useParams();
+  const { addItem } = useCart();
 
   const product = products.find((item) => item.id === Number(productId));
 
@@ -49,7 +51,11 @@ function ProductDetail() {
               </ul>
             </div>
 
-            <button type="button" className="product-detail-button">
+            <button
+              type="button"
+              className="product-detail-button"
+              onClick={() => addItem(product)}
+            >
               Add to cart
             </button>
           </div>

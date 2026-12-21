@@ -1,10 +1,37 @@
-import { createContext, useReducer, useContext } from "react";
+import { createContext, useReducer, useContext, useEffect } from "react";
 import { cartReducer, initialCartState } from "../reducers/cartReducer";
 
 const CartContext = createContext(null);
 
+const CART_STORAGE_KEY = "pynexia-cart";
+
+function getInitialCartState() {
+  try {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+    if (!savedCart) return initialCartState;
+
+    return savedCart ? JSON.parse(savedCart) : initialCartState;
+  } catch (error) {
+    console.error("Error retrieving cart from localStorage:", error);
+    return initialCartState;
+  }
+}
+
+function saveCart(state) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
+}
+
 function CartProvider({ children }) {
-  const [state, dispatch] = useReducer(cartReducer, initialCartState);
+  const [state, dispatch] = useReducer(
+    cartReducer,
+    initialCartState,
+    getInitialCartState,
+  );
+
+  useEffect(() => {
+    saveCart(state);
+  }, [state]);
 
   function addItem(product) {
     dispatch({

@@ -1,0 +1,53 @@
+.payment-result {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    text-align: center;
+    font-family: var(--font-custom);
+    color: #252525;
+  }
+  
+  .payment-result h1 {
+    margin-bottom: 16px;
+    font-size: 2rem;
+    font-weight: var(--font-weight-title);
+  }
+  
+  .payment-result p {
+    margin-bottom: 32px;
+    color: #777;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .payment-result-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 4px;
+    background-color: #252525;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-btn-nav);
+    transition: background-color 0.2s ease;
+  }
+  
+  .payment-result-button:hover {
+    background-color: #444;
+    color: #fff;
+  }
+  
+  @media (max-width: 576px) {
+    .payment-result {
+      padding: 64px 20px;
+    }
+  
+    .payment-result h1 {
+      font-size: 1.65rem;
+    }
+  
+    .payment-result-button {
+      width: 100%;
+    }
+  }
