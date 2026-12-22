@@ -16,10 +16,11 @@ function PaymentAccepted() {
 
   return (
     <section className="payment-result">
-      <h1>Payment successful!</h1>
+      <h1>Simulated payment accepted</h1>
       <p>
-        Your order has been confirmed. Thank you for shopping with Pynexia
-        Store.
+        This is a simulated success. No real payment was processed and no real
+        order was created. Your cart has been cleared as part of the demo.
+        Return to the store to continue browsing.
       </p>
       <Link to="/" className="payment-result-button">
         Back to store

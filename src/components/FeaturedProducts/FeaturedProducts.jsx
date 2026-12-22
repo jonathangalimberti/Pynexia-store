@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ProductList from "../ProductList/ProductList.jsx";
 import products from "../../data/products.js";
 import "./FeaturedProducts.css";
@@ -12,12 +13,12 @@ function FeaturedProducts() {
             <h2 className="featured-products-title">Featured Products</h2>
           </div>
 
-          <a href="#products" className="featured-products-link">
+          <Link to="/#catalog" className="featured-products-link">
             View all products
-          </a>
+          </Link>
         </div>
 
-        <ProductList products={products} />
+        <ProductList products={products} highPriorityProductId={1} />
       </div>
     </section>
   );

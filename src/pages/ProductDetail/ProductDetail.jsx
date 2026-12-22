@@ -13,7 +13,7 @@ function ProductDetail() {
     return (
       <section className="product-detail-not-found">
         <div className="container">
-          <h2>Product not found</h2>
+          <h1>Product not found</h1>
           <Link to="/">Back to store</Link>
         </div>
       </section>

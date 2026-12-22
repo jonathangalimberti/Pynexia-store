@@ -25,6 +25,7 @@ function PaymentForm() {
     firstName: "",
     lastName: "",
   });
+  const [touchedFields, setTouchedFields] = useState({});
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -51,6 +52,14 @@ function PaymentForm() {
     }));
   }
 
+  function handleBlur(event) {
+    const { name } = event.target;
+    setTouchedFields((previousFields) => ({
+      ...previousFields,
+      [name]: true,
+    }));
+  }
+
   const cardNumberIsValid =
     formData.cardNumber.replace(/\s/g, "").length === 16;
 
@@ -68,6 +77,29 @@ function PaymentForm() {
     firstNameIsValid &&
     lastNameIsValid;
 
+  const fieldErrors = {
+    cardNumber:
+      touchedFields.cardNumber && !cardNumberIsValid
+        ? "Enter a 16-digit card number."
+        : "",
+    expirationDate:
+      touchedFields.expirationDate && !expirationDateIsValid
+        ? "Enter a valid, unexpired date in MM/YY format."
+        : "",
+    cvv:
+      touchedFields.cvv && !cvvIsValid
+        ? "Enter a 3- or 4-digit CVV."
+        : "",
+    firstName:
+      touchedFields.firstName && !firstNameIsValid
+        ? "Enter your first name."
+        : "",
+    lastName:
+      touchedFields.lastName && !lastNameIsValid
+        ? "Enter your last name."
+        : "",
+  };
+
   function handleSubmit(event) {
     event.preventDefault();
     if (!formIsValid) return;
@@ -78,7 +110,10 @@ function PaymentForm() {
     } else {
       setIsPaymentAccepted(true);
       clearCart();
-      navigate("/checkout/form/accepted");
+      navigate("/checkout/form/accepted", {
+        replace: true,
+        state: { paymentAccepted: true },
+      });
     }
   }
 
@@ -108,11 +143,19 @@ function PaymentForm() {
               placeholder="0000 0000 0000 0000"
               value={formData.cardNumber}
               onChange={handleChange}
+              onBlur={handleBlur}
               inputMode="numeric"
               autoComplete="off"
               maxLength={19}
               required
+              aria-invalid={fieldErrors.cardNumber ? true : undefined}
+              aria-describedby={fieldErrors.cardNumber ? "cardNumber-error" : undefined}
             />
+            {fieldErrors.cardNumber && (
+              <p id="cardNumber-error" className="payment-field-error">
+                {fieldErrors.cardNumber}
+              </p>
+            )}
           </div>
 
           <div className="payment-form-row">
@@ -125,11 +168,19 @@ function PaymentForm() {
                 placeholder="MM/YY"
                 value={formData.expirationDate}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 inputMode="numeric"
                 autoComplete="off"
                 maxLength={5}
                 required
+                aria-invalid={fieldErrors.expirationDate ? true : undefined}
+                aria-describedby={fieldErrors.expirationDate ? "expirationDate-error" : undefined}
               />
+              {fieldErrors.expirationDate && (
+                <p id="expirationDate-error" className="payment-field-error">
+                  {fieldErrors.expirationDate}
+                </p>
+              )}
             </div>
 
             <div className="payment-form-group">
@@ -141,11 +192,19 @@ function PaymentForm() {
                 placeholder="000"
                 value={formData.cvv}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 inputMode="numeric"
                 autoComplete="off"
                 maxLength={4}
                 required
+                aria-invalid={fieldErrors.cvv ? true : undefined}
+                aria-describedby={fieldErrors.cvv ? "cvv-error" : undefined}
               />
+              {fieldErrors.cvv && (
+                <p id="cvv-error" className="payment-field-error">
+                  {fieldErrors.cvv}
+                </p>
+              )}
             </div>
           </div>
 
@@ -159,9 +218,17 @@ function PaymentForm() {
                 placeholder="First name"
                 value={formData.firstName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 autoComplete="off"
                 required
+                aria-invalid={fieldErrors.firstName ? true : undefined}
+                aria-describedby={fieldErrors.firstName ? "firstName-error" : undefined}
               />
+              {fieldErrors.firstName && (
+                <p id="firstName-error" className="payment-field-error">
+                  {fieldErrors.firstName}
+                </p>
+              )}
             </div>
 
             <div className="payment-form-group">
@@ -173,16 +240,29 @@ function PaymentForm() {
                 placeholder="Last name"
                 value={formData.lastName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 autoComplete="off"
                 required
+                aria-invalid={fieldErrors.lastName ? true : undefined}
+                aria-describedby={fieldErrors.lastName ? "lastName-error" : undefined}
               />
+              {fieldErrors.lastName && (
+                <p id="lastName-error" className="payment-field-error">
+                  {fieldErrors.lastName}
+                </p>
+              )}
             </div>
           </div>
 
+          <p id="payment-submit-instruction" className="payment-form-instruction">
+            Complete all required fields with valid information to enable this
+            button.
+          </p>
           <button
             type="submit"
             className="payment-submit"
             disabled={!formIsValid}
+            aria-describedby="payment-submit-instruction"
           >
             Finish purchase
           </button>

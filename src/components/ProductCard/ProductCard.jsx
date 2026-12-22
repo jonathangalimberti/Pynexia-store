@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "./ProductCard.css";
 import { useCart } from "../../context/CartContext";
 
-function ProductCard({ product }) {
+function ProductCard({ product, fetchPriority }) {
 
 const {addItem} = useCart()
 
@@ -10,7 +10,11 @@ const {addItem} = useCart()
     <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-card-link">
         <div className="product-card-image">
-          <img src={product.image} alt={product.name} />
+          <img
+            src={product.image}
+            alt={product.name}
+            fetchPriority={fetchPriority}
+          />
         </div>
 
         <div className="product-card-content">

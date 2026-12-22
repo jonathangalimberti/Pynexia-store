@@ -11,7 +11,29 @@ function getInitialCartState() {
 
     if (!savedCart) return initialCartState;
 
-    return savedCart ? JSON.parse(savedCart) : initialCartState;
+    const cart = JSON.parse(savedCart);
+    const isValidCart =
+      cart !== null &&
+      typeof cart === "object" &&
+      !Array.isArray(cart) &&
+      Array.isArray(cart.items) &&
+      cart.items.every(
+        (item) =>
+          item !== null &&
+          typeof item === "object" &&
+          !Array.isArray(item) &&
+          Number.isSafeInteger(item.id) &&
+          item.id > 0 &&
+          typeof item.name === "string" &&
+          item.name.trim().length > 0 &&
+          typeof item.price === "number" &&
+          Number.isFinite(item.price) &&
+          typeof item.image === "string" &&
+          Number.isSafeInteger(item.quantity) &&
+          item.quantity > 0,
+      );
+
+    return isValidCart ? cart : initialCartState;
   } catch (error) {
     console.error("Error retrieving cart from localStorage:", error);
     return initialCartState;
@@ -19,7 +41,11 @@ function getInitialCartState() {
 }
 
 function saveCart(state) {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.error("Error saving cart to localStorage:", error);
+  }
 }
 
 function CartProvider({ children }) {
@@ -90,4 +116,4 @@ function useCart() {
   return context;
 }
 
-export { useCart, CartProvider };
+export { useCart, CartProvider, getInitialCartState, saveCart };

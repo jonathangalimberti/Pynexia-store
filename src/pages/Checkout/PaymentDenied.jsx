@@ -15,11 +15,12 @@ function PaymentDenied() {
   if (!hasAttempted) return null;
   return (
     <section className="payment-result">
-      <h1>Payment declined</h1>
+      <h1>Simulated payment declined</h1>
 
       <p>
-        We couldn't process your payment. Please check your payment details and
-        try again.
+        This first decline is part of the demo. No real payment was attempted,
+        and your details were not checked by a payment processor. Your cart has
+        been preserved. Try again returns you to an empty payment form.
       </p>
 
       <Link to="/checkout/form" className="payment-result-button">

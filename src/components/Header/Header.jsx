@@ -2,11 +2,12 @@ import "./Header.css";
 import { useCart } from "../../context/CartContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { Offcanvas } from "bootstrap";
+import Offcanvas from "bootstrap/js/dist/offcanvas";
 
 function Header() {
   const navigate = useNavigate();
   const location = useLocation();
+  const isHomePage = location.pathname === "/";
   const { state, increaseQuantity, decreaseQuantity, removeItem, clearCart } =
     useCart();
 
@@ -50,7 +51,11 @@ function Header() {
           >
             <ul className="navbar-nav ">
               <li className="nav-item">
-                <Link className="nav-link active" aria-current="page" to="/">
+                <Link
+                  className={`nav-link${isHomePage ? " active" : ""}`}
+                  aria-current={isHomePage ? "page" : undefined}
+                  to="/"
+                >
                   Home
                 </Link>
               </li>
@@ -71,7 +76,7 @@ function Header() {
                   data-bs-toggle="offcanvas"
                   data-bs-target="#cartOffcanvas"
                   aria-controls="cartOffcanvas"
-                  aria-label="Open shopping cart"
+                  aria-label={`Open shopping cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}`}
                 >
                   <span aria-hidden="true">🛒</span>
                   {totalItems > 0 && (
@@ -144,6 +149,7 @@ function Header() {
                           type="button"
                           className="cart-remove"
                           onClick={() => removeItem(product.id)}
+                          aria-label={`Remove ${product.name} from cart`}
                         >
                           Remove
                         </button>

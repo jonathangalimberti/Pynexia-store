@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
 function HeroSection() {
@@ -14,9 +15,9 @@ function HeroSection() {
             everyday life better.
           </p>
 
-          <a href="#products" className="btn hero-button">
+          <Link to="/#products" className="btn hero-button">
             Explore products
-          </a>
+          </Link>
         </div>
       </div>
     </section>

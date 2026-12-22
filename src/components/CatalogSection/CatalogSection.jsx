@@ -1,17 +1,41 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import products from "../../data/products.js";
 import ProductList from "../ProductList/ProductList.jsx";
 import "./CatalogSection.css";
 
 function CatalogSection() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortOrder, setSortOrder] = useState("default");
 
   const categories = [
     "All",
     ...new Set(products.map((product) => product.category)),
   ];
+  const requestedCategory = new URLSearchParams(location.search).get("category");
+  const selectedCategory = categories.includes(requestedCategory)
+    ? requestedCategory
+    : "All";
+
+  function handleCategoryChange(event) {
+    const searchParams = new URLSearchParams(location.search);
+    const category = event.target.value;
+
+    if (category === "All") {
+      searchParams.delete("category");
+    } else {
+      searchParams.set("category", category);
+    }
+
+    const search = searchParams.toString();
+    navigate({
+      pathname: location.pathname,
+      search: search ? `?${search}` : "",
+      hash: location.hash,
+    });
+  }
 
   const filteredProducts = products
     .filter((product) => {
@@ -51,7 +75,7 @@ function CatalogSection() {
           <select
             className="catalog-filter"
             value={selectedCategory}
-            onChange={(event) => setSelectedCategory(event.target.value)}
+            onChange={handleCategoryChange}
             aria-label="Filter by category"
           >
             {categories.map((category) => (

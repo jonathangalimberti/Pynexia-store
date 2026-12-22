@@ -45,7 +45,7 @@
 }
 
 .header-cart:hover {
-  color: #777;
+  color: #767676;
 }
 
 .header-cart-count {
@@ -135,7 +135,7 @@
 .cart-quantity {
   display: flex;
   align-items: center;
-  border: 1px solid #eaeaea;
+  border: 1px solid #949494;
   border-radius: 3px;
 }
 
@@ -164,7 +164,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #777;
+  color: #767676;
   font-size: 0.8rem;
   text-decoration: underline;
   cursor: pointer;
