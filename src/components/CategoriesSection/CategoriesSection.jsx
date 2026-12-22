@@ -1,11 +1,29 @@
 import { Link } from "react-router-dom";
 import "./CategoriesSection.css";
 
+const baseUrl = import.meta.env.BASE_URL;
+
 const categories = [
-  { id: 1, name: "Smartphones" },
-  { id: 2, name: "Laptops" },
-  { id: 3, name: "Accessories" },
-  { id: 4, name: "Audio" },
+  {
+    id: 1,
+    name: "Smartphones",
+    image: `${baseUrl}images/categories/category-smartphones.webp`,
+  },
+  {
+    id: 2,
+    name: "Laptops",
+    image: `${baseUrl}images/categories/category-laptops.webp`,
+  },
+  {
+    id: 3,
+    name: "Accessories",
+    image: `${baseUrl}images/categories/category-accessories.webp`,
+  },
+  {
+    id: 4,
+    name: "Audio",
+    image: `${baseUrl}images/categories/category-audio.webp`,
+  },
 ];
 
 function CategoriesSection() {
@@ -27,11 +45,9 @@ function CategoriesSection() {
               }}
               className="category-item"
               key={category.id}
+              style={{ "--category-image": `url("${category.image}")` }}
             >
               <span className="category-name">{category.name}</span>
-              <span className="category-arrow" aria-hidden="true">
-                &rarr;
-              </span>
             </Link>
           ))}
         </div>

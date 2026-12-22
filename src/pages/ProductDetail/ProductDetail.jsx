@@ -3,6 +3,9 @@ import products from "../../data/products.js";
 import "./ProductDetail.css";
 import { useCart } from "../../context/CartContext";
 
+const productDetailImageSizes =
+  "(max-width: 575.98px) calc(100vw - 74px), (max-width: 767.98px) 466px, (max-width: 991.98px) 262px, (max-width: 1199.98px) 377px, (max-width: 1399.98px) 464px, 549px";
+
 function ProductDetail() {
   const { productId } = useParams();
   const { addItem } = useCart();
@@ -29,7 +32,12 @@ function ProductDetail() {
 
         <div className="product-detail-content">
           <div className="product-detail-image">
-            <img src={product.image} alt={product.name} />
+            <img
+              src={product.image}
+              srcSet={product.imageSrcSet}
+              sizes={productDetailImageSizes}
+              alt={product.name}
+            />
           </div>
 
           <div className="product-detail-info">

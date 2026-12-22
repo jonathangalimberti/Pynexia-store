@@ -1,10 +1,13 @@
+const baseUrl = import.meta.env.BASE_URL;
+
 const products = [
   {
     id: 1,
     name: "iPhone 16 Pro",
     category: "Smartphones",
     price: 1199,
-    image: "https://placehold.co/600x600/f7f7f7/171717?text=iPhone+16+Pro",
+    image: `${baseUrl}images/iphone-16-pro/iphone-16-pro-1000.webp`,
+    imageSrcSet: `${baseUrl}images/iphone-16-pro/iphone-16-pro-640.webp 640w, ${baseUrl}images/iphone-16-pro/iphone-16-pro-1000.webp 1000w`,
     description:
       "Experience powerful performance, advanced photography and a premium design with the iPhone 16 Pro.",
     features: [
@@ -19,7 +22,8 @@ const products = [
     name: "MacBook Air M3",
     category: "Laptops",
     price: 1099,
-    image: "https://placehold.co/600x600/f7f7f7/171717?text=MacBook+Air",
+    image: `${baseUrl}images/mackbook-pro/macbook-air-m3-1000.webp`,
+    imageSrcSet: `${baseUrl}images/mackbook-pro/macbook-air-m3-640.webp 640w, ${baseUrl}images/mackbook-pro/macbook-air-m3-1000.webp 1000w`,
     description:
       "A lightweight and powerful laptop designed for productivity, creativity and everyday use.",
     features: [
@@ -34,7 +38,8 @@ const products = [
     name: "AirPods Pro",
     category: "Audio",
     price: 249,
-    image: "https://placehold.co/600x600/f7f7f7/171717?text=AirPods+Pro",
+    image: `${baseUrl}images/airpods-pro/airpods-pro-1000.webp`,
+    imageSrcSet: `${baseUrl}images/airpods-pro/airpods-pro-640.webp 640w, ${baseUrl}images/airpods-pro/airpods-pro-1000.webp 1000w`,
     description:
       "Enjoy an immersive listening experience with advanced noise cancellation and high-quality audio.",
     features: [
@@ -49,7 +54,8 @@ const products = [
     name: "Wireless Mouse",
     category: "Accessories",
     price: 79,
-    image: "https://placehold.co/600x600/f7f7f7/171717?text=Wireless+Mouse",
+    image: `${baseUrl}images/wireless-mouse/wireless-mouse-1000.webp`,
+    imageSrcSet: `${baseUrl}images/wireless-mouse/wireless-mouse-640.webp 640w, ${baseUrl}images/wireless-mouse/wireless-mouse-1000.webp 1000w`,
     description:
       "A practical wireless mouse designed to provide precision, comfort and convenience.",
     features: [
